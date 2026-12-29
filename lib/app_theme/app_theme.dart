@@ -27,9 +27,9 @@ ThemeData buildAppTheme(ColorTokens colorTokens, Brightness themeBrightness) {
           error: colorTokens.errorText,
         ),
     textSelectionTheme: TextSelectionThemeData(
-      cursorColor: colorTokens.focusRing,
-      selectionColor: colorTokens.focusRing.withValues(alpha: 0.3),
-      selectionHandleColor: colorTokens.focusRing,
+      cursorColor: colorTokens.focusBorder,
+      selectionColor: colorTokens.focusBorder.withValues(alpha: 0.3),
+      selectionHandleColor: colorTokens.focusBorder,
     ),
     extensions: [colorTokens],
   );
