@@ -9,7 +9,8 @@
 3. Start the app:
 
 ```sh
-flutter run                                                    # iOS simulator or browser
+flutter run                                                    # iOS simulator
+flutter run -d chrome --web-port=8100                          # browser; the API allows this port (WEB_ORIGINS)
 flutter run --dart-define=API_ORIGIN=http://10.0.2.2:8080      # Android emulator
 ```
 

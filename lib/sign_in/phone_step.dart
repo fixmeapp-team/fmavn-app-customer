@@ -236,7 +236,9 @@ class _PhoneField extends StatelessWidget {
                       onChanged: (displayText) => signInController.updatePhone(
                         normalizePhoneInput(displayText),
                       ),
-                      onSubmitted: (_) =>
+                      // Not `onSubmitted`, which also takes the focus away, so
+                      // that a wrong number can be corrected at once.
+                      onEditingComplete: () =>
                           unawaited(signInController.requestCode()),
                       // Keeps the button in view above the keyboard.
                       scrollPadding: const EdgeInsets.only(bottom: 150),

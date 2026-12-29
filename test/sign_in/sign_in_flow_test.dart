@@ -75,6 +75,19 @@ void main() {
     expect(appRobot.fakeApi.requestItems, isEmpty);
   });
 
+  testWidgets('keeps the focus in the field after Enter', (widgetTester) async {
+    final appRobot = AppRobot(widgetTester);
+    await appRobot.startApp();
+    await appRobot.typeText('0212345678');
+    await widgetTester.testTextInput.receiveAction(TextInputAction.done);
+    await appRobot.settleScreen();
+    expect(find.textContaining('Số di động bắt đầu bằng'), findsOneWidget);
+    expect(
+      widgetTester.widget<TextField>(appRobot.textField).focusNode!.hasFocus,
+      isTrue,
+    );
+  });
+
   testWidgets('accepts a pasted number and clears it', (widgetTester) async {
     final appRobot = AppRobot(widgetTester);
     await appRobot.startApp();
