@@ -10,6 +10,12 @@ abstract final class AppBrand {
   /// Sent as `app` when signing in; it decides which role the account gets.
   static const ClientApp clientApp = ClientApp.customer;
 
+  /// Shown next to the logo; a brand name, so it is never translated.
+  static String? get topbarLabel => null;
+
+  /// Errors need a sign when their colour alone does not stand out.
+  static bool get showsErrorSign => false;
+
   static const ColorTokens lightColors = ColorTokens(
     pageBackground: Color(0xFFFFFFFF),
     primaryText: Color(0xFF0E1330),
@@ -27,6 +33,8 @@ abstract final class AppBrand {
     sheetScrim: Color(0x800E1330),
     leftRoof: Color(0xFFF2272C),
     rightRoof: Color(0xFF0FA3A3),
+    labelBackground: Color(0xFF0B7474),
+    labelText: Color(0xFFFFFFFF),
   );
 
   static const ColorTokens darkColors = ColorTokens(
@@ -46,5 +54,7 @@ abstract final class AppBrand {
     sheetScrim: Color(0x8C080B18),
     leftRoof: Color(0xFFB8474B),
     rightRoof: Color(0xFF2C8080),
+    labelBackground: Color(0xFF1F7072),
+    labelText: Color(0xFFE3EDF0),
   );
 }
