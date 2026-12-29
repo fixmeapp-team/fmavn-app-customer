@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fmavn_app_customer/shared_widgets/app_button.dart';
-import 'package:fmavn_app_customer/shared_widgets/brand_logo.dart';
 import 'package:fmavn_app_customer/sign_in/roof_drawing.dart';
 import 'package:fmavn_app_customer/sign_in/sign_in_topbar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,7 +39,13 @@ void main() {
         widgetTester.getSize(find.byType(SignInTopbar)),
         Size(windowSize.width, SignInTopbar.barHeight),
       );
-      expectCentered(widgetTester, find.byType(BrandLogo));
+      expectCentered(
+        widgetTester,
+        find.descendant(
+          of: find.byType(SignInTopbar),
+          matching: find.byType(FittedBox),
+        ),
+      );
 
       // Top to bottom: from the roof to the last link, plus their margins.
       final spaceAbove =
