@@ -30,7 +30,7 @@ class SignInTopbar extends StatelessWidget {
           child: SizedBox(
             height: barHeight,
             // Keeps the back button next to the content in a wide window.
-            width: isWideWindow(context) ? contentColumnWidth : null,
+            width: isWideWindow(context) ? contentColumnWidth : double.infinity,
             child: Stack(
               alignment: Alignment.center,
               children: [
