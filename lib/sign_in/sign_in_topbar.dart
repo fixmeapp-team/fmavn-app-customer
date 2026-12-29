@@ -26,6 +26,7 @@ class SignInTopbar extends StatelessWidget {
         bottom: false,
         child: SizedBox(
           height: barHeight,
+          width: double.infinity,
           child: Stack(
             alignment: Alignment.center,
             children: [
