@@ -31,7 +31,7 @@ Windows from 600 wide show the login in a centered column of 390, the width of t
 
 ## Checks
 
-CI runs these on every pull request, and builds the app for web, Android and iOS:
+CI runs these on every pull request, and builds the app for web and Android. The iPhone build is optional: start it by hand on the Actions page with `ios-build`, **Run workflow**.
 
 ```sh
 dart format $(git ls-files 'lib/*.dart' 'test/*.dart')
